@@ -377,3 +377,12 @@ def test_clamp(test_args: list[typing.Any], expected: str) -> None:
 )
 def test_metric(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.metric(*test_args) == expected
+
+
+def test_intcomma_custom_thousands_separator_with_dot_decimal(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(number, "thousands_separator", lambda: " ")
+    monkeypatch.setattr(number, "decimal_separator", lambda: ".")
+    assert humanize.intcomma(1_234_567) == "1 234 567"
+    assert humanize.intcomma(1234.5, 1) == "1 234.5"
