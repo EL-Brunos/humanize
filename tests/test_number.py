@@ -377,3 +377,8 @@ def test_clamp(test_args: list[typing.Any], expected: str) -> None:
 )
 def test_metric(test_args: list[typing.Any], expected: str) -> None:
     assert humanize.metric(*test_args) == expected
+
+
+def test_intcomma_non_numeric_input_is_returned_unchanged() -> None:
+    assert humanize.intcomma("foo") == "foo"
+    assert humanize.intcomma([1, 2]) == "[1, 2]"
