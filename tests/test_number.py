@@ -382,3 +382,8 @@ def test_metric(test_args: list[typing.Any], expected: str) -> None:
 def test_intcomma_non_numeric_input_is_returned_unchanged() -> None:
     assert humanize.intcomma("foo") == "foo"
     assert humanize.intcomma([1, 2]) == "[1, 2]"
+
+
+def test_intword_non_numeric_string_returned_unchanged() -> None:
+    assert humanize.intword("foo") == "foo"
+    assert humanize.intword("12abc") == "12abc"
