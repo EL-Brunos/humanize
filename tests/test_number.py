@@ -382,3 +382,10 @@ def test_metric(test_args: list[typing.Any], expected: str) -> None:
 def test_intcomma_non_numeric_input_is_returned_unchanged() -> None:
     assert humanize.intcomma("foo") == "foo"
     assert humanize.intcomma([1, 2]) == "[1, 2]"
+
+
+def test_fractional_denominator_capped_at_one_thousand() -> None:
+    # 1/1001 needs a denominator above 1000, so it is shown as the nearest
+    # fraction whose denominator is at most 1000.
+    assert humanize.fractional(1 / 1001) == "1/1000"
+    assert humanize.fractional(2 + 1 / 1001) == "2 1/1000"
