@@ -387,3 +387,7 @@ def test_intcomma_non_numeric_input_is_returned_unchanged() -> None:
 def test_intword_non_numeric_string_returned_unchanged() -> None:
     assert humanize.intword("foo") == "foo"
     assert humanize.intword("12abc") == "12abc"
+
+
+def test_clamp_value_equal_to_floor_is_not_clamped() -> None:
+    assert humanize.clamp(0.01, format="{:.0%}", floor=0.01) == "1%"
