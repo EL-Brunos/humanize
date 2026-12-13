@@ -488,3 +488,28 @@ def test_intword_unit_has_no_format_placeholder(locale: str) -> None:
         pytest.skip("Generate .mo with tox -e compile-translations")
     finally:
         humanize.i18n.deactivate()
+
+
+def test_activate_uses_requested_locale_not_environment_testx(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    french = LOCALE_DIR / "fr_FR" / "LC_MESSAGES" / "humanize.mo"
+    german = LOCALE_DIR / "de_DE" / "LC_MESSAGES" / "humanize.mo"
+    if not french.exists() or not german.exists():
+        pytest.skip("Generate .mo with tox -e compile-translations")
+
+    wanted = tmp_path / "zz_TESTX" / "LC_MESSAGES"
+    other = tmp_path / "yy_TESTX" / "LC_MESSAGES"
+    wanted.mkdir(parents=True)
+    other.mkdir(parents=True)
+    shutil.copy2(french, wanted / "humanize.mo")
+    shutil.copy2(german, other / "humanize.mo")
+
+    # The process environment points at a different catalog than the one requested.
+    monkeypatch.setenv("LANGUAGE", "yy_TESTX")
+
+    try:
+        humanize.i18n.activate("zz_TESTX", path=tmp_path)
+        assert humanize.ordinal(5) == "5e"
+    finally:
+        humanize.i18n.deactivate()
