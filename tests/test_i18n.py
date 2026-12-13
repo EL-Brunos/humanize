@@ -490,6 +490,14 @@ def test_intword_unit_has_no_format_placeholder(locale: str) -> None:
         humanize.i18n.deactivate()
 
 
+def test_activate_unknown_locale_in_empty_path_raises(tmp_path: Path) -> None:
+    try:
+        with pytest.raises(FileNotFoundError):
+            humanize.i18n.activate("xx_NOWHERE", path=tmp_path)
+    finally:
+        humanize.i18n.deactivate()
+
+
 def test_activate_uses_requested_locale_not_environment_testx(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
