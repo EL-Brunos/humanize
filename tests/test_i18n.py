@@ -488,3 +488,20 @@ def test_intword_unit_has_no_format_placeholder(locale: str) -> None:
         pytest.skip("Generate .mo with tox -e compile-translations")
     finally:
         humanize.i18n.deactivate()
+
+
+def test_activate_without_path_finds_bundled_catalog_for_uncached_locale() -> None:
+    # "de_DE.UTF-8" is not activated by any other test, so it is not yet loaded
+    # and has to be read from the default locale folder that ships with humanize.
+    if not (LOCALE_DIR / "de_DE" / "LC_MESSAGES" / "humanize.mo").exists():
+        pytest.skip("Generate .mo with tox -e compile-translations")
+    error = None
+    try:
+        try:
+            humanize.i18n.activate("de_DE.UTF-8")
+        except FileNotFoundError as exc:
+            error = exc
+        assert error is None, f"default locale folder not found: {error}"
+        assert humanize.apnumber(1) == "eins"
+    finally:
+        humanize.i18n.deactivate()
