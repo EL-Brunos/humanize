@@ -488,3 +488,11 @@ def test_intword_unit_has_no_format_placeholder(locale: str) -> None:
         pytest.skip("Generate .mo with tox -e compile-translations")
     finally:
         humanize.i18n.deactivate()
+
+
+def test_activate_unknown_locale_in_empty_path_raises(tmp_path: Path) -> None:
+    try:
+        with pytest.raises(FileNotFoundError):
+            humanize.i18n.activate("xx_NOWHERE", path=tmp_path)
+    finally:
+        humanize.i18n.deactivate()
