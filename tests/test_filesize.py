@@ -101,3 +101,8 @@ def test_naturalsize(test_args: list[int] | list[int | bool], expected: str) -> 
         test_args[0] = f"-{test_args[0]}"
 
     assert humanize.naturalsize(*test_args) == "-" + expected
+
+
+def test_naturalsize_infinity_default_format_is_lowercase() -> None:
+    assert humanize.naturalsize(float("inf")) == "inf QB"
+    assert humanize.naturalsize("-inf") == "-inf QB"
